@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>毛小孩の家 - 寵物美容工作室</title>
+  <title>mosan - 貓咪咖啡廳</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #f6a27e;
-      --primary-dark: #e07a5f;
-      --secondary: #81b29a;
-      --bg: #fdfaf6;
+      --primary: #b388eb;
+      --primary-dark: #7c4dff;
+      --secondary: #a770ef;
+      --bg: #faf7ff;
       --card-bg: #ffffff;
-      --text-main: #3d405b;
-      --text-muted: #6b7082;
-      --border: #f0eae1;
-      --shadow: 0 8px 24px rgba(61, 64, 91, 0.08);
+      --text-main: #3d3456;
+      --text-muted: #6e6485;
+      --border: #ebe4f5;
+      --shadow: 0 8px 24px rgba(124, 77, 255, 0.08);
       --radius: 18px;
     }
 
@@ -44,9 +44,9 @@
 
     /* 頂部 Header & 介紹 */
     header {
-      background: linear-gradient(135deg, #fff5eb 0%, #ffece4 100%);
+      background: linear-gradient(135deg, #f3ebff 0%, #fcebf7 100%);
       padding: 48px 0 36px;
-      border-bottom: 2px dashed #f3d5c5;
+      border-bottom: 2px dashed #d6c4f0;
       margin-bottom: 36px;
     }
 
@@ -125,7 +125,7 @@
 
     .tag {
       background-color: #fff;
-      border: 1px solid #ebd4cb;
+      border: 1px solid #d6c4f0;
       color: var(--primary-dark);
       padding: 4px 12px;
       border-radius: 20px;
@@ -187,7 +187,7 @@
 
     .card-header {
       padding: 16px 20px;
-      background: #faf7f2;
+      background: #f6f0ff;
       border-bottom: 1px solid var(--border);
       font-weight: 700;
       font-size: 1.15rem;
@@ -274,24 +274,30 @@
   <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
   <header>
     <div class="container">
-      <div class="shop-title-badge">🐾 寵物美容工作室</div>
-      <h1 class="shop-name">毛小孩の家</h1>
+      <div class="shop-title-badge">🐱 貓咪寵物咖啡廳</div>
+      <h1 class="shop-name">mosan</h1>
 
       <div class="intro-text">
-        <p>我們是一間開在住宅區的小型寵物美容工作室，一次只接一隻，不關籠、不趕時間。</p>
-        <p>怕生、年紀大、第一次美容的毛孩，都可以慢慢來。</p>
+        <p>我們是一間充滿療癒感的貓咪咖啡廳，店裡有親人可愛的貓咪店長們陪你度過悠閒時光。</p>
+        <p>點一杯手沖咖啡與手作甜點，在柔和的紫色空間裡慢慢吸貓、放鬆心情。</p>
       </div>
 
       <div class="features-list">
-        <span class="tag">🐶 服務對象：小型犬、中大型犬、貓</span>
-        <span class="tag">✨ 一對一美容</span>
-        <span class="tag">📷 美容過程可拍照回報給飼主</span>
+        <span class="tag">🐱 主打：療癒貓咪互動</span>
+        <span class="tag">☕ 精選咖啡飲品</span>
+        <span class="tag">🍰 每日手作甜點</span>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+        <a href="calc.html" style="display: inline-block; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(124, 77, 255, 0.2);">🧮 入店消費試算</a>
+        <a href="faq.html" style="display: inline-block; background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 700;">🔍 常見問題查詢</a>
+        <a href="booking.html" style="display: inline-block; background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 700;">💬 LINE 訂位訊息產生器</a>
       </div>
 
       <div class="info-cards">
         <div class="info-card">
           <div class="label">🕒 營業時間</div>
-          <div class="value">週二至週日 10:00–19:00<br><small style="font-weight: normal; color: #888;">(週一公休)</small></div>
+          <div class="value">週二至週日 11:00–20:00<br><small style="font-weight: normal; color: #888;">(週一公休)</small></div>
         </div>
 
         <div class="info-card">
@@ -303,58 +309,63 @@
 
         <div class="info-card">
           <div class="label">💬 LINE 預約</div>
-          <div class="value">@maoxiaohai</div>
+          <div class="value">@mosan_cafe</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2. 中間：價目表和作品照 -->
+    <!-- 2. 中間：咖啡甜點菜單與互動須知 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">服務價目與美容作品</h2>
+        <h2 class="section-title">精選菜單與店貓互動</h2>
       </div>
 
       <div class="middle-grid">
-        <!-- 價目表 -->
+        <!-- 咖啡與甜點菜單 -->
         <article class="card">
           <div class="card-header">
-            <span>📋</span> 服務價目表
+            <span>☕</span> 咖啡與甜點菜單
           </div>
-          <div class="card-body">
-            <img src="price.png" alt="毛小孩の家 服務價目表" loading="lazy">
+          <div class="card-body" style="flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;">
+              <span>手沖單品咖啡（熱／冰）</span>
+              <strong>NT$ 150</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;">
+              <span>紫薯歐蕾／拿鐵咖啡</span>
+              <strong>NT$ 140</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;">
+              <span>藍莓乳酪蛋糕</span>
+              <strong>NT$ 130</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span>貓掌造型雞蛋糕（一份 4 入）</span>
+              <strong>NT$ 100</strong>
+            </div>
           </div>
         </article>
 
-        <!-- 作品照 -->
+        <!-- 與貓咪互動小約定 -->
         <article class="card">
           <div class="card-header">
-            <span>✂️</span> 美容作品照
+            <span>🐱</span> 與貓咪互動小約定
           </div>
-          <div class="card-body">
-            <img src="photo.png" alt="毛小孩の家 美容作品照" loading="lazy">
+          <div class="card-body" style="flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px;">
+            <p>💜 進入店內請先洗手並輕聲細語，不要嚇到貓咪。</p>
+            <p>🐾 歡迎輕輕摸摸貓咪，但請不要強行抱起或追逐牠們喔。</p>
+            <p>📷 拍照時請記得關閉閃光燈，保護貓咪的眼睛。</p>
+            <p>🍰 人類的咖啡與甜點請不要分給貓咪吃。</p>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- 3. 下面：衛教卡（美容後照護） -->
-    <section class="care-section">
-      <div class="section-header">
-        <h2 class="section-title">美容後照護</h2>
-      </div>
-
-      <div class="care-card">
-        <div class="card-body">
-          <img src="care.png" alt="美容後照護衛教卡" loading="lazy">
-        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 毛小孩の家 寵物美容工作室 · 課堂練習示範頁面</p>
+    <p>© mosan 貓咪咖啡廳</p>
   </footer>
 
 </body>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題查詢 - mosan 貓咪咖啡廳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b388eb;
+      --primary-dark: #7c4dff;
+      --secondary: #a770ef;
+      --bg: #faf7ff;
+      --card-bg: #ffffff;
+      --text-main: #3d3456;
+      --text-muted: #6e6485;
+      --border: #ebe4f5;
+      --shadow: 0 8px 24px rgba(124, 77, 255, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f3ebff 0%, #fcebf7 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #d6c4f0;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #d6c4f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #f3ebff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d6c4f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fdfbff;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.12);
+    }
+
+    .answer-box {
+      margin-top: 24px;
+      padding: 22px;
+      background: #f6f0ff;
+      border-left: 5px solid var(--primary-dark);
+      border-radius: 12px;
+    }
+
+    .answer-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .answer-text {
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🔍 常見問題／入店須知查詢</h1>
+      <p class="subtitle">選擇你想了解的問題，馬上查看 mosan 的詳細規定</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <label for="faqSelect">請選擇一個問題：</label>
+      <select id="faqSelect" onchange="showAnswer()">
+        <option value="min">店內有低消或用餐時間限制嗎？</option>
+        <option value="bring">可以帶自己的寵物（貓咪或狗狗）來嗎？</option>
+        <option value="photo">可以跟貓咪拍照或開閃光燈嗎？</option>
+        <option value="kid">小朋友可以入店嗎？</option>
+        <option value="reserve">需要事先訂位嗎？</option>
+      </select>
+
+      <div class="answer-box">
+        <div class="answer-title" id="answerTitle">店內有低消或用餐時間限制嗎？</div>
+        <div class="answer-text" id="answerText">
+          每人低消為 NT$ 150（可折抵飲品或甜點）。客滿時用餐時間為 90 分鐘，若無候位客人則不限時，歡迎慢慢享受！
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© mosan 貓咪咖啡廳</p>
+  </footer>
+
+  <script>
+    const faqData = {
+      min: {
+        title: '店內有低消或用餐時間限制嗎？',
+        text: '每人低消為 NT$ 150（可折抵飲品或甜點）。客滿時用餐時間為 90 分鐘，若無候位客人則不限時，歡迎慢慢享受！'
+      },
+      bring: {
+        title: '可以帶自己的寵物（貓咪或狗狗）來嗎？',
+        text: '為了保護店內貓咪的安全與情緒穩定，目前暫不開放攜帶自家寵物入店，敬請見諒喔！'
+      },
+      photo: {
+        title: '可以跟貓咪拍照或開閃光燈嗎？',
+        text: '非常歡迎拍照紀錄貓咪可愛的樣子！但請務必關閉閃光燈，也不要把手機或相機貼太近嚇到牠們。'
+      },
+      kid: {
+        title: '小朋友可以入店嗎？',
+        text: '歡迎 6 歲以上的小朋友在家長陪同下入店，並請家長協助提醒小朋友輕聲細語、不要追逐或強抱貓咪。'
+      },
+      reserve: {
+        title: '需要事先訂位嗎？',
+        text: '平日通常有現場座位，假日與連假建議先透過 LINE（@mosan_cafe）或電話預約，避免現場久候。'
+      }
+    };
+
+    function showAnswer() {
+      const key = document.getElementById('faqSelect').value;
+      document.getElementById('answerTitle').textContent = faqData[key].title;
+      document.getElementById('answerText').textContent = faqData[key].text;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE 訂位訊息產生器 - mosan 貓咪咖啡廳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b388eb;
+      --primary-dark: #7c4dff;
+      --secondary: #a770ef;
+      --bg: #faf7ff;
+      --card-bg: #ffffff;
+      --text-main: #3d3456;
+      --text-muted: #6e6485;
+      --border: #ebe4f5;
+      --shadow: 0 8px 24px rgba(124, 77, 255, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f3ebff 0%, #fcebf7 100%);
+      padding: 36px 0 28px;
+      border-bottom: 2px dashed #d6c4f0;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #d6c4f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #f3ebff; }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d6c4f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fdfbff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.12);
+    }
+
+    .preview-box {
+      margin-top: 22px;
+      padding: 18px;
+      background: #f6f0ff;
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+    }
+
+    .preview-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border: 1px solid #d6c4f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #fff;
+      resize: vertical;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: opacity 0.2s;
+    }
+
+    .copy-btn:hover { opacity: 0.92; }
+
+    .copy-status {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>💬 LINE 訂位訊息產生器</h1>
+      <p class="subtitle">填寫以下資訊，一鍵複製整齊的訂位訊息貼到 LINE（@mosan_cafe）</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="guestName">訂位大名</label>
+        <input type="text" id="guestName" placeholder="例如：王小明" oninput="updateMessage()">
+      </div>
+
+      <div class="form-group">
+        <label for="visitDate">預約日期與時間</label>
+        <input type="text" id="visitDate" placeholder="例如：12/15（日）下午 14:30" oninput="updateMessage()">
+      </div>
+
+      <div class="form-group">
+        <label for="guestCount">訂位人數</label>
+        <input type="number" id="guestCount" min="1" value="2" oninput="updateMessage()">
+      </div>
+
+      <div class="form-group">
+        <label for="note">備註（選填）</label>
+        <input type="text" id="note" placeholder="例如：想坐靠窗位置、有慶生需求" oninput="updateMessage()">
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">產生的訂位訊息：</div>
+        <textarea id="messageOutput" readonly></textarea>
+        <button class="copy-btn" onclick="copyMessage()">📋 複製訂位訊息</button>
+        <div class="copy-status" id="copyStatus"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© mosan 貓咪咖啡廳</p>
+  </footer>
+
+  <script>
+    function updateMessage() {
+      const name = document.getElementById('guestName').value.trim() || '（請填寫姓名）';
+      const date = document.getElementById('visitDate').value.trim() || '（請填寫日期與時間）';
+      const count = document.getElementById('guestCount').value || '2';
+      const note = document.getElementById('note').value.trim() || '無';
+
+      const msg =
+`您好，我想預約 mosan 貓咪咖啡廳！
+・訂位大名：${name}
+・預約時間：${date}
+・預約人數：${count} 位
+・備註：${note}
+謝謝您！`;
+
+      document.getElementById('messageOutput').value = msg;
+    }
+
+    function copyMessage() {
+      const textarea = document.getElementById('messageOutput');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        document.getElementById('copyStatus').textContent = '✅ 已複製！可以直接貼到 LINE 傳送囉';
+        setTimeout(() => {
+          document.getElementById('copyStatus').textContent = '';
+        }, 3000);
+      });
+    }
+
+    updateMessage();
+  </script>
+</body>
+</html>
